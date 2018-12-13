@@ -1,6 +1,6 @@
 ## SLAM with RealSense™ D435i camera on ROS:
 
-The RealSense™ D435i is equipped with build in IMU. Admittedly, the IMU is not the state of the art but still, combined with some powerful open source tools, it’s possible under certain restrictions, to a achieve tasks of mapping and localization.
+The RealSense™ D435i is equipped with a built in IMU. Admittedly, the IMU is not the state of the art but still, combined with some powerful open source tools, it’s possible under certain restrictions, to a achieve tasks of mapping and localization.
 
 There are 4 main nodes to the process:
 -	realsense2_camera
@@ -10,11 +10,11 @@ There are 4 main nodes to the process:
 
 # Installation:
 
-The first thing to do is to install the components:
-##realsense2_camera:## Follow the installation guide in: https://github.com/intel-ros/realsense [Need to fix build – to work with ddynamic_reconfigure means we need to “git clone https://github.com/awesomebytes/ddynamic_reconfigure.git” before catkin_make]
-##imu_filter_madgwick:## sudo apt-get install ros-kinetic-imu-filter-madgwick
-rtabmap_ros: sudo apt-get install ros-kinetic-rtabmap-ros
-robot_localization: sudo apt-get install ros-kinetic-robot-localization
+The first thing to do is to install the components:<br/>
+**realsense2_camera:** Follow the installation guide in: https://github.com/intel-ros/realsense [Need to fix build – to work with ddynamic_reconfigure means we need to “git clone https://github.com/awesomebytes/ddynamic_reconfigure.git” before catkin_make]<br/>
+**imu_filter_madgwick:** `sudo apt-get install ros-kinetic-imu-filter-madgwick`<br/>
+**rtabmap_ros:** `sudo apt-get install ros-kinetic-rtabmap-ros`<br/>
+**robot_localization:** `sudo apt-get install ros-kinetic-robot-localization`<br/>
 
 # Running:
 
@@ -28,18 +28,20 @@ Wait a little for the system to fix itself.
 # Personalize RViz:
 The pointcloud and a bunch of arrows, or axes marks, will appear on screen.  These axes represent all the different coordinate systems involved. For clarity you could remove most of them.
 
-From the Displays Panel:
-#TF -> Frames#, and then leave as marked only #map# and #camera_link#. The first represent the world coordinate system and the second, the camera.
-You may want to watch the on-line video as well:
-From the Displays panel:	
-#Image->Image Topic#: rewrite to “/camera/color/image_raw”
- 
- [picture: os_tracking_startup_screen.jpg]
- [picture: os_tracking_display_panel.jpg]
+From the Displays Panel:<br/>
+**TF -> Frames**, and then leave out as marked only **map** and **camera_link**. The first represents the world coordinate system and the second, the camera.
 
-Start moving around and watch the “camera_link” axes mark moving accordingly, in regards to the “map” axes. 
-#Notice:# The built-in IMU can only keep track for a very short time. Moving or turning too quick will break the sequence of successful point cloud matches and will result in the system losing track. It could happen that the system will recover immediately but if not, the longer the time passed since the break, the farther away it will drift from the correct position. The odds for recovery get very slim, very quickly.
-The parameters set in the launch file are most likely not ideal but this is a good starting point for calibrating.
+You may want to watch the on-line video as well:<br/>
+From the Displays panel:<br/>
+**Image->Image Topic**: rewrite to **/camera/color/image_raw**
+ 
+![startup screen](https://raw.githubusercontent.com/wiki/intel-ros/realsense/pictures/os_tracking_startup_screen.jpg)
+![display panel](https://raw.githubusercontent.com/wiki/intel-ros/realsense/pictures/os_tracking_display_panel.jpg)
+
+Start moving around and watch the “camera_link” axes mark moving accordingly, in regards to the “map” axes.<br/>
+**Notice:**<br/>
+**The built-in IMU can only keep track for a very short time. Moving or turning too quickly will break the sequence of successful point cloud matches and will result in the system losing track. It could happen that the system will recover immediately if stopped moving but if not, the longer the time passed since the break, the farther away it will drift from the correct position. The odds for recovery get very slim, very quickly.**
+**The parameters set in the launch file are most likely not ideal but this is a good starting point for calibrating.**
 
 For saving a rosbag file you may use the following command:
 ```bash
@@ -66,20 +68,21 @@ While the system is up, you can create a 2D map using:
 rosrun map_server map_saver map:=/rtabmap/proj_map –f my_map_1
 ```
 
-and a resulting map would look something like that:
-[picture: map.jpg]
+and a resulting map would look something like that:<br/>
+![final map](https://raw.githubusercontent.com/wiki/intel-ros/realsense/pictures/map.jpg)
 
 You can save the point cloud using:
 ```bash
 rosrun pcl_ros pointcloud_to_pcd input:=/rtabmap/cloud_map
 ```
-#Notice:# The app will keep on saving pointsclouds. Use ctrl-C to stop it after it reports saving the 1st file.
+**Notice: The app will keep on saving pointsclouds.**<br/>
+**Use ctrl-C to stop it after it reports saving the 1st file.**<br/>
 The app prints to screen the file names it saves. For example: 1543906154413083.pcd
 
-And watch it later using:
+You can watch the saved point cloud later using:
 ```bash
 pcl_viewer 1543906154413083.pcd
 ```
-[Install using: sudo apt-get install pcl-tools]
+[Install using: `sudo apt-get install pcl-tools`]
 
 

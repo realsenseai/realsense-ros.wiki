@@ -57,10 +57,10 @@ roslaunch realsense2_camera opensource_tracking.launch offline:=true
 ```
 
 The process looks like that:
-[movie: tracking_process.gif]
+![process movie](https://raw.githubusercontent.com/wiki/intel-ros/realsense/videos/os_tracking_process.gif)
 
 and the resulting point cloud:
-[movie: tracking_results.gif]
+![process movie](https://raw.githubusercontent.com/wiki/intel-ros/realsense/videos/os_tracking_results.gif)
 
 
 While the system is up, you can create a 2D map using:

@@ -11,7 +11,7 @@ There are 4 main nodes to the process:
 # Installation:
 
 The first thing to do is to install the components:<br/>
-**realsense2_camera:** In general, follow the installation guide in: https://github.com/intel-ros/realsense, except for the link in step 3: Download the version from [latest commit](https://github.com/intel-ros/realsense/tree/eb46122431791ab41eb78c3287cd4483d4db7795) as support for D435i is not released yet.<br/>
+**realsense2_camera:** Follow the installation guide in: https://github.com/intel-ros/realsense.<br/>
 **imu_filter_madgwick:** `sudo apt-get install ros-kinetic-imu-filter-madgwick`<br/>
 **rtabmap_ros:** `sudo apt-get install ros-kinetic-rtabmap-ros`<br/>
 **robot_localization:** `sudo apt-get install ros-kinetic-robot-localization`<br/>

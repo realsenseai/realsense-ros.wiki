@@ -1,6 +1,6 @@
 ## SLAM with RealSense™ D435i camera on ROS:
 
-The RealSense™ D435i is equipped with a built in IMU. Admittedly, the IMU is not the state of the art but still, combined with some powerful open source tools, it’s possible under certain restrictions, to a achieve tasks of mapping and localization.
+The RealSense™ D435i is equipped with a built in IMU. Combined with some powerful open source tools, it's possible to achieve the tasks of mapping and localization.
 
 There are 4 main nodes to the process:
 -	realsense2_camera
